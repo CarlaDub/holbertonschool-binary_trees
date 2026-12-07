@@ -21,8 +21,13 @@ binary_tree_t *binary_tree_insert_left(binary_tree_t *parent, int value)
 
 	insert_left->n = value;
 	insert_left->parent = parent;
-	insert_left->left = NULL;
+	insert_left->left = parent->left;
 	insert_left->right = NULL;
+
+	if (parent->left != NULL)
+		parent->left->parent = insert_left;
+
+	parent->left = insert_left;
 
 	return (insert_left);
 }
